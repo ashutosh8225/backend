@@ -1,0 +1,56 @@
+model Feedback {
+  id             Int      @id @default(autoincrement())
+  feedback       String
+  name           String
+  country_name   String
+  contact_number String
+  email          String
+  is_active      Boolean  @default(true)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+}
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+generator client {
+  provider = "prisma-client-js"
+  // Remove or comment out the output line
+  // output   = "../generated/prisma"
+}
+
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id         Int      @id @default(autoincrement())
+  username   String   @unique
+  email      String   @unique
+  password   String
+  role       Role     @default(customer)
+  phone      String?
+  status     Status   @default(active)
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  login_attempts Int @default(0)
+  blocked_until DateTime?
+}
+
+enum Role {
+  admin
+  editor
+  viewer
+  customer
+}
+
+enum Status {
+  active
+  inactive
+}
